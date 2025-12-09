@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELMATIC AI Factory Stack - Architektura</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+    const IndustrialAIStackDiagram = () => {
+      const [hoveredLayer, setHoveredLayer] = useState(null);
+      const [selectedLayer, setSelectedLayer] = useState(null);
+
+      const layers = [
+        {
+          id: 9,
+          name: "Bezpieczeństwo i zarządzanie",
+          nameEn: "Security & Management",
+          color: "#ad0309",
+          lightColor: "#eb400c",
+          modules: ["TXOne OT Security", "Device Management", "Observability", "NIS2 Compliance"],
+          products: ["TXOne EdgeIPS", "Advantech DeviceOn", "Moxa Security"],
+          isOverlay: true
+        },
+        {
+          id: 8,
+          name: "Agenci AI i aplikacje",
+          nameEn: "AI Agents & Applications",
+          color: "#6366f1",
+          lightColor: "#818cf8",
+          icon: "🤖",
+          modules: ["Industrial AI Agents", "RAG / Knowledge Base", "AI-augmented HMI", "Workflow Automation"],
+          products: ["LangChain/LangGraph", "NVIDIA NIM/NeMo", "n8n", "Panel PC ELMATIC"]
+        },
+        {
+          id: 7,
+          name: "Cyfrowe bliźniaki",
+          nameEn: "Digital Twins & Simulation",
+          color: "#8b5cf6",
+          lightColor: "#a78bfa",
+          icon: "🌐",
+          modules: ["Factory Digital Twin", "Isaac Sim (Robotics)", "Omniverse Replicator", "Drive Sim"],
+          products: ["NVIDIA Omniverse", "USD Format", "RTX Renderer", "MSI EPS GPU Servers"]
+        },
+        {
+          id: 6,
+          name: "AI & Analytics",
+          nameEn: "AI & Analytics",
+          color: "#ec4899",
+          lightColor: "#f472b6",
+          icon: "🧠",
+          modules: ["Computer Vision", "Predictive Maintenance", "Anomaly Detection", "MLOps","Video Analytics"],
+          products: ["NVIDIA Metropolis", "DeepStream", "TAO Toolkit", "Triton Server","Milestone"]
+        },
+        {
+          id: 5,
+          name: "Platforma danych",
+          nameEn: "Data Platform",
+          color: "#f59e0b",
+          lightColor: "#fbbf24",
+          icon: "💾",
+          modules: ["Historian / Time-Series", "Streaming & Events", "Data Lake", "Vector DB (RAG)"],
+          products: ["MEIDS Hyper Historian", "Apache Kafka", "MinIO", "Milvus/Qdrant"]
+        },
+        {
+          id: 4,
+          name: "Data Center AI",
+          nameEn: "AI Infrastructure",
+          color: "#10b981",
+          lightColor: "#34d399",
+          icon: "🖥️",
+          modules: ["GPU Servers", "AI Workstations", "MGX Architecture", "Storage & Network"],
+          products: ["NVIDIA","Hopper", "Grace Blackwell", "RTX 6000 Ada", "H100/L40S"]
+        },
+        {
+          id: 3,
+          name: "Edge Computing",
+          nameEn: "Edge Computing",
+          color: "#06b6d4",
+          lightColor: "#22d3ee",
+          icon: "⚡",
+          modules: ["Industrial PC", "Panel PC / HMI", "Edge AI (GPU/NPU)", "Edge Software"],
+          products: ["ELMATIC Box PC", "Panel PC 6.5\"-24\"", "Jetson Orin", "DeviceOn", "RTX Ada/Blackwell"]
+        },
+        {
+          id: 2,
+          name: "Transmisja danych",
+          nameEn: "Data Transport",
+          color: "#3b82f6",
+          lightColor: "#60a5fa",
+          icon: "🔗",
+          modules: ["Sieci przemysłowe", "Routing & VPN", "5G / LTE / LoRaWAN", "Redundancja"],
+          products: ["Moxa / Advantech Switches", "Advantech Routers", "5G RedCap", "LTE 450", "LoraWAN"]
+        },
+        {
+          id: 1,
+          name: "Akwizycja danych",
+          nameEn: "Data Acquisition",
+          color: "#0ea5e9",
+          lightColor: "#38bdf8",
+          icon: "📡",
+          modules: ["Moduły I/O", "Condition Monitoring", "Protokoły OT", "Sensors"],
+          products: ["Advantech ADAM/WISE", "LoraWAN", "OPC UA/MQTT"]
+        }
+      ];
+
+      const regularLayers = layers.filter(l => !l.isOverlay);
+      const overlayLayer = layers.find(l => l.isOverlay);
+
+      return (
+        <div style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)',
+          padding: '40px 20px',
+          fontFamily: '"Inter", "Segoe UI", system-ui, sans-serif'
+        }}>
+          {/* Header */}
+          <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+            {/* Logo ELMATIC */}
+            <div style={{ marginBottom: '10px' }}>
+              <img 
+                src="https://www.elmark.com.pl/media/Logo_producentow/430x180/elmatic_logo_430x180.png" 
+                alt="ELMATIC" 
+                style={{ 
+                  height: '80px',
+                  filter: 'brightness(0) invert(1)',
+                  opacity: 0.95
+                }} 
+              />
+            </div>
+            <h1 style={{
+              color: 'white',
+              fontSize: '42px',
+              fontWeight: '700',
+              margin: '0 0 12px 0',
+              letterSpacing: '-1px'
+            }}>
+              AI Factory Stack
+            </h1>
+            <p style={{
+              color: '#94a3b8',
+              fontSize: '18px',
+              margin: 0,
+              maxWidth: '600px',
+              marginLeft: 'auto',
+              marginRight: 'auto'
+            }}>
+              Kompleksowy stos technologiczny dla przemysłowej sztucznej inteligencji
+            </p>
+          </div>
+
+          {/* Main diagram container */}
+          <div style={{
+            maxWidth: '1100px',
+            margin: '0 auto',
+            position: 'relative',
+            paddingRight: '70px',
+            paddingLeft: '70px'
+          }}>
+            
+            {/* Data Flow Arrow - Left Side */}
+            <div style={{
+              position: 'absolute',
+              left: '0',
+              top: '0',
+              bottom: '0',
+              width: '50px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 10
+            }}>
+              {/* Arrow Up */}
+              <svg width="24" height="80" viewBox="0 0 24 80" style={{ marginBottom: '8px' }}>
+                <defs>
+                  <linearGradient id="arrowGradUp" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stopColor="#3b82f6" />
+                    <stop offset="100%" stopColor="#8b5cf6" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 75 L12 15 M6 25 L12 10 L18 25" 
+                      stroke="url(#arrowGradUp)" strokeWidth="2.5" fill="none" 
+                      strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              
+              {/* Label */}
+              <div style={{
+                writingMode: 'vertical-rl',
+                transform: 'rotate(180deg)',
+                color: '#64748b',
+                fontSize: '11px',
+                fontWeight: '600',
+                letterSpacing: '2px',
+                textTransform: 'uppercase',
+                padding: '16px 0'
+              }}>
+                Przepływ danych
+              </div>
+              
+              {/* Arrow Down */}
+              <svg width="24" height="80" viewBox="0 0 24 80" style={{ marginTop: '8px' }}>
+                <defs>
+                  <linearGradient id="arrowGradDown" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#8b5cf6" />
+                    <stop offset="100%" stopColor="#3b82f6" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 5 L12 65 M6 55 L12 70 L18 55" 
+                      stroke="url(#arrowGradDown)" strokeWidth="2.5" fill="none" 
+                      strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+
+            {/* Security overlay layer */}
+            <div style={{
+              position: 'absolute',
+              right: '0',
+              top: '0',
+              bottom: '0',
+              width: '50px',
+              background: `linear-gradient(180deg, ${overlayLayer.color}, ${overlayLayer.lightColor})`,
+              borderRadius: '12px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              transition: 'all 0.3s ease',
+              transform: hoveredLayer === 9 ? 'translateX(-5px)' : 'none',
+              boxShadow: hoveredLayer === 9 ? '0 0 30px rgba(26, 26, 46, 0.8)' : 'none',
+              zIndex: 10
+            }}
+            onMouseEnter={() => setHoveredLayer(9)}
+            onMouseLeave={() => setHoveredLayer(null)}
+            onClick={() => setSelectedLayer(selectedLayer === 9 ? null : 9)}
+            >
+              <div style={{
+                writingMode: 'vertical-rl',
+                textOrientation: 'mixed',
+                transform: 'rotate(180deg)',
+                color: 'white',
+                fontSize: '12px',
+                fontWeight: '600',
+                letterSpacing: '1px'
+              }}>
+                🛡️ SECURITY & MANAGEMENT
+              </div>
+            </div>
+
+            {/* Layers stack */}
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+              marginRight: '20px',
+              marginLeft: '20px'
+            }}>
+              {regularLayers.map((layer, index) => (
+                <div
+                  key={layer.id}
+                  style={{
+                    background: `linear-gradient(135deg, ${layer.color} 0%, ${layer.lightColor} 100%)`,
+                    borderRadius: '16px',
+                    padding: '18px 24px',
+                    cursor: 'pointer',
+                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                    transform: hoveredLayer === layer.id ? 'scale(1.02) translateX(8px)' : 'none',
+                    boxShadow: hoveredLayer === layer.id 
+                      ? `0 20px 40px ${layer.color}40, 0 0 0 2px ${layer.lightColor}`
+                      : '0 4px 12px rgba(0,0,0,0.2)',
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}
+                  onMouseEnter={() => setHoveredLayer(layer.id)}
+                  onMouseLeave={() => setHoveredLayer(null)}
+                  onClick={() => setSelectedLayer(selectedLayer === layer.id ? null : layer.id)}
+                >
+                  {/* Background pattern */}
+                  <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    right: 0,
+                    width: '200px',
+                    height: '100%',
+                    background: `linear-gradient(90deg, transparent, ${layer.lightColor}30)`,
+                    pointerEvents: 'none'
+                  }} />
+
+                  {/* Layer number badge */}
+                  <div style={{
+                    position: 'absolute',
+                    left: '24px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: '32px',
+                    height: '32px',
+                    background: 'rgba(255,255,255,0.2)',
+                    borderRadius: '8px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: '700',
+                    color: 'white',
+                    fontSize: '14px'
+                  }}>
+                    {layer.id}
+                  </div>
+
+                  {/* Content */}
+                  <div style={{
+                    marginLeft: '50px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    position: 'relative',
+                    zIndex: 1,
+                    flexWrap: 'wrap',
+                    gap: '12px'
+                  }}>
+                    <div style={{ minWidth: '250px' }}>
+                      <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        marginBottom: '2px'
+                      }}>
+                        <span style={{ fontSize: '22px' }}>{layer.icon}</span>
+                        <h3 style={{
+                          color: 'white',
+                          fontSize: '16px',
+                          fontWeight: '700',
+                          margin: 0
+                        }}>
+                          {layer.name}
+                        </h3>
+                      </div>
+                      <p style={{
+                        color: 'rgba(255,255,255,0.7)',
+                        fontSize: '12px',
+                        margin: 0,
+                        marginLeft: '32px'
+                      }}>
+                        {layer.nameEn}
+                      </p>
+                    </div>
+
+                    {/* Modules preview */}
+                    <div style={{
+                      display: 'flex',
+                      gap: '6px',
+                      flexWrap: 'wrap',
+                      justifyContent: 'flex-end',
+                      flex: 1
+                    }}>
+                      {layer.modules.map((module, idx) => (
+                        <span
+                          key={idx}
+                          style={{
+                            background: 'rgba(255,255,255,0.15)',
+                            padding: '5px 10px',
+                            borderRadius: '6px',
+                            color: 'white',
+                            fontSize: '11px',
+                            fontWeight: '500',
+                            backdropFilter: 'blur(4px)',
+                            whiteSpace: 'nowrap'
+                          }}
+                        >
+                          {module}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Expanded details */}
+                  {selectedLayer === layer.id && (
+                    <div style={{
+                      marginTop: '16px',
+                      marginLeft: '50px',
+                      paddingTop: '16px',
+                      borderTop: '1px solid rgba(255,255,255,0.2)'
+                    }}>
+                      <h4 style={{
+                        color: 'white',
+                        fontSize: '13px',
+                        fontWeight: '600',
+                        margin: '0 0 10px 0',
+                        opacity: 0.9
+                      }}>
+                        📦 Produkty i technologie:
+                      </h4>
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                        {layer.products.map((product, idx) => (
+                          <span
+                            key={idx}
+                            style={{
+                              background: 'rgba(0,0,0,0.3)',
+                              padding: '7px 12px',
+                              borderRadius: '8px',
+                              color: 'white',
+                              fontSize: '12px',
+                              fontWeight: '500',
+                              border: '1px solid rgba(255,255,255,0.1)'
+                            }}
+                          >
+                            {product}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Legend */}
+          <div style={{
+            maxWidth: '1100px',
+            margin: '50px auto 0',
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '30px',
+            flexWrap: 'wrap'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{
+                width: '36px',
+                height: '18px',
+                background: 'linear-gradient(90deg, #0ea5e9, #3b82f6)',
+                borderRadius: '4px'
+              }} />
+              <span style={{ color: '#94a3b8', fontSize: '12px' }}>Hardware Layer</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{
+                width: '36px',
+                height: '18px',
+                background: 'linear-gradient(90deg, #10b981, #f59e0b)',
+                borderRadius: '4px'
+              }} />
+              <span style={{ color: '#94a3b8', fontSize: '12px' }}>Data & Infrastructure</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{
+                width: '36px',
+                height: '18px',
+                background: 'linear-gradient(90deg, #ec4899, #6366f1)',
+                borderRadius: '4px'
+              }} />
+              <span style={{ color: '#94a3b8', fontSize: '12px' }}>AI & Applications</span>
+            </div>
+          </div>
+
+          {/* Footer */}
+          <div style={{
+            textAlign: 'center',
+            marginTop: '40px',
+            color: '#64748b',
+            fontSize: '12px'
+          }}>
+            <p style={{ margin: 0 }}>
+              © Elmark Automatyka | ELMATIC AI Factory Stack
+            </p>
+            <p style={{ margin: '8px 0 0 0', opacity: 0.7 }}>
+              Kliknij warstwę, aby zobaczyć szczegóły produktów i technologii
+            </p>
+          </div>
+        </div>
+      );
+    };
+
+    ReactDOM.render(<IndustrialAIStackDiagram />, document.getElementById('root'));
+  </script>
+</body>
+</html>
